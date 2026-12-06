@@ -1,0 +1,5 @@
+.env
+data/users/*.json
+data/uploads/*
+!data/uploads/.gitkeep
+!data/users/.gitkeep

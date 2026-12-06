@@ -1,0 +1,14 @@
+{
+  "name": "polymarket-ticket-wallet-tg-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Telegram upload bot for collecting Polymarket slips by Telegram UID.",
+  "scripts": {
+    "start": "node src/bot.mjs",
+    "check": "node --check src/bot.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

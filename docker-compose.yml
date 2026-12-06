@@ -1,0 +1,12 @@
+services:
+  polymarket-ticket-wallet:
+    build: .
+    container_name: polymarket-ticket-wallet
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data

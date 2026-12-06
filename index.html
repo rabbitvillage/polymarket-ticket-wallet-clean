@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Polymarket 小票票夾</title>
+    <link rel="stylesheet" href="/assets/styles.css?v=20260622-combo-links" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script defer src="/assets/app.js?v=20260622-combo-links"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span></div>
+          <div>
+            <p class="eyebrow">Polymarket Ticket Wallet</p>
+            <h1 id="pageTitle">票夾</h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="refreshButton" type="button" title="重新整理" aria-label="重新整理">
+            <i data-lucide="refresh-cw"></i>
+          </button>
+          <button class="icon-button" id="addButton" type="button" title="新增小票" aria-label="新增小票">
+            <i data-lucide="plus"></i>
+          </button>
+        </div>
+      </header>
+
+      <section class="view is-active" id="walletView" aria-label="票夾展示">
+        <section class="wallet-summary" aria-label="收藏概覽">
+          <div>
+            <span>小票</span>
+            <strong id="metricTickets">0</strong>
+          </div>
+          <div>
+            <span>已驗證</span>
+            <strong id="metricVerified">0</strong>
+          </div>
+          <div>
+            <span>本金</span>
+            <strong id="metricStake">$0</strong>
+          </div>
+          <div>
+            <span>可贏</span>
+            <strong id="metricPayout">$0</strong>
+          </div>
+        </section>
+
+        <section class="toolbar" aria-label="篩選" hidden>
+          <label class="search-control" for="searchInput">
+            <i data-lucide="search"></i>
+            <input id="searchInput" type="search" placeholder="搜尋市場、選項、wallet" />
+          </label>
+          <div class="segmented" id="filterTabs" role="tablist" aria-label="狀態">
+            <button type="button" data-filter="all" class="is-active">全部</button>
+            <button type="button" data-filter="verified">已驗證</button>
+            <button type="button" data-filter="open">進行中</button>
+            <button type="button" data-filter="closed">已結束</button>
+          </div>
+        </section>
+
+        <section class="identity-line" aria-label="使用者">
+          <span id="userLabel">Telegram Mini App</span>
+          <span id="syncLabel">等待同步</span>
+        </section>
+
+        <section class="wallet-stage" aria-label="小票展示">
+          <div class="wallet-stack" id="ticketStack" aria-live="polite"></div>
+        </section>
+
+        <section class="empty-state" id="emptyState" hidden>
+          <i data-lucide="wallet-cards"></i>
+          <h2>還沒有小票</h2>
+          <button class="primary-button" id="emptyAddButton" type="button">
+            <i data-lucide="plus"></i>
+            <span>新增小票</span>
+          </button>
+        </section>
+      </section>
+
+      <section class="view" id="importView" aria-label="新增小票">
+        <section class="import-panel">
+          <div class="import-mark" aria-hidden="true">
+            <i data-lucide="ticket-plus"></i>
+          </div>
+          <label class="link-control" for="shareInput">
+            <i data-lucide="link"></i>
+            <input id="shareInput" type="url" inputmode="url" placeholder="貼上 polymarket.com/share/... 連結" />
+          </label>
+          <button class="primary-button" id="importButton" type="button">
+            <i data-lucide="plus"></i>
+            <span>收藏到票夾</span>
+          </button>
+        </section>
+      </section>
+
+      <nav class="bottom-tabs" id="bottomTabs" aria-label="頁面">
+        <button type="button" data-view="wallet" class="is-active">
+          <i data-lucide="wallet-cards"></i>
+          <span>票夾</span>
+        </button>
+        <button type="button" data-view="import">
+          <i data-lucide="plus"></i>
+          <span>新增</span>
+        </button>
+      </nav>
+    </main>
+
+    <dialog class="ticket-dialog" id="ticketDialog">
+      <div class="dialog-head">
+        <strong id="dialogTitle">小票</strong>
+        <button class="icon-button" id="closeDialogButton" type="button" title="關閉" aria-label="關閉">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

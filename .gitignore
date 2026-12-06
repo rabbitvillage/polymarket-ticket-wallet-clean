@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+data/
+node_modules/
+*.log
+*.db
+*.sqlite
+.DS_Store
+.cache/
+dist/
+build/
